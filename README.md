@@ -59,7 +59,7 @@ relative_metrics(lly_ret,spy_ret)
   Calmar, max drawdown, skewness, kurtosis
 - **`risk_metrics()`** — VaR / CVaR, switchable between historical,
   Gaussian, and modified (Cornish-Fisher) methods
-- **`bootstrap_returns()`** — block bootstrap simulation for multi-day
+- **`bootstrap_ret()`** — block bootstrap simulation for multi-day
   risk estimates
 - **`relative_metrics()`** — beta and alpha vs. a benchmark
 - **`combine_metrics()` / `print()` / `as.data.frame()`** — merge,
