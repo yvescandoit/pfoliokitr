@@ -2,7 +2,7 @@ test_that("tckr_data fetches the adjusted data correctly", {
   skip_if_offline()
   skip_on_cran()
 
-  prices <- suppressWarnings(tckr_data("AAPL", from = "2020-01-01"))
+   prices <- suppressWarnings(tckr_data("AAPL", from = "2020-01-01"))
 
   expect_s3_class(prices, "xts")
   expect_equal(ncol(prices), 1)

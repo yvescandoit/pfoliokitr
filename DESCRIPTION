@@ -1,6 +1,6 @@
 Package: pfoliokitr
 Title: Fetch, Analyze, and Assess Risk for Stock Portfolios
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: 
     person("Raghav", "Pradhan", , "pradhanraghav373@gmail.com", role = c("aut", "cre"))
 Description: Tools to fetch historical stock price data via 'quantmod',
