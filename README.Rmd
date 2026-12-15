@@ -43,8 +43,9 @@ spy <- tckr_data("SPY", from = "2021-04-01")
 lly_ret <- log_ret(lly)
 spy_ret <- log_ret(spy)
 
-metrics(lly_ret,0.05)
-relative_metrics(lly_ret,spy_ret)
+rf <- 0.05
+metrics(lly_ret, rf)
+relative_metrics(lly_ret, spy_ret, rf = rf)
 ```
 
 

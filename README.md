@@ -28,26 +28,26 @@ library(pfoliokitr)
 lly <- tckr_data("LLY", from = "2021-04-01")
 spy <- tckr_data("SPY", from = "2021-04-01")
 
-
 lly_ret <- log_ret(lly)
 spy_ret <- log_ret(spy)
 
-metrics(lly_ret,0.05)
+rf <- 0.05
+metrics(lly_ret, rf)
 #> 
 #> =====  =====
-#> Annualised return   : +35.09%
-#> Annualised Vol      : 32.34%
-#> Sharpe Ratio        : -3.093
-#> Sortino Ratio       : 10.440
-#> Calmar Ratio        : 0.885
-#> Max Drawdown        : 39.65%
-#> Skewness            : 0.2295
-#> Excess Kurtosis     : 7.8914
-relative_metrics(lly_ret,spy_ret)
+#> Annualised return   : +43.45%
+#> Annualised Vol      : 32.13%
+#> Sharpe Ratio        : 1.134
+#> Sortino Ratio       : 1.760
+#> Calmar Ratio        : 1.260
+#> Max Drawdown        : 34.48%
+#> Skewness            : 0.2476
+#> Excess Kurtosis     : 7.7151
+relative_metrics(lly_ret, spy_ret, rf = rf)
 #> 
 #> =====  =====
-#> Beta vs Benchmark   : 0.568
-#> Alpha (annualised)  : +27.65%
+#> Beta vs Benchmark   : 0.553
+#> Alpha (annualised)  : +27.79%
 ```
 
 ## What’s included
@@ -59,7 +59,7 @@ relative_metrics(lly_ret,spy_ret)
   Calmar, max drawdown, skewness, kurtosis
 - **`risk_metrics()`** — VaR / CVaR, switchable between historical,
   Gaussian, and modified (Cornish-Fisher) methods
-- **`bootstrap_ret()`** — block bootstrap simulation for multi-day
+- **`bootstrap_returns()`** — block bootstrap simulation for multi-day
   risk estimates
 - **`relative_metrics()`** — beta and alpha vs. a benchmark
 - **`combine_metrics()` / `print()` / `as.data.frame()`** — merge,

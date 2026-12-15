@@ -4,7 +4,7 @@
 \alias{relative_metrics}
 \title{Compute metrics relative to a benchmark}
 \usage{
-relative_metrics(ret, bench, rf)
+relative_metrics(ret, bench, rf, scale = 252)
 }
 \arguments{
 \item{ret, bench}{xts objects of daily log returns (need not be
@@ -12,6 +12,8 @@ pre-aligned — this function aligns them internally via
 \code{aligned_returns()}).}
 
 \item{rf}{Daily risk-free rate.}
+
+\item{scale}{Return periods per year (default 252 for daily data)}
 }
 \value{
 An object of class \code{portfolio_metrics} with \code{beta} and

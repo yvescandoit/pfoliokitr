@@ -4,12 +4,14 @@
 \alias{metrics}
 \title{Compute standalone performance metrics for a return series}
 \usage{
-metrics(ret, rf)
+metrics(ret, rf, scale = 252)
 }
 \arguments{
 \item{ret}{An xts object of daily log returns.}
 
 \item{rf}{Daily risk-free rate.}
+
+\item{scale}{Return periods per year (default 252 for daily data).}
 }
 \value{
 An object of class \code{portfolio_metrics} with annualised return,

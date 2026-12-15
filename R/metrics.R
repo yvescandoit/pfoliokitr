@@ -2,6 +2,7 @@
 #'
 #' @param ret An xts object of daily log returns.
 #' @param rf Daily risk-free rate.
+#' @param scale Return periods per year (default 252 for daily data).
 #'
 #' @return An object of class `portfolio_metrics` with annualised return,
 #'   annualised volatility, Sharpe, Sortino, Calmar, max drawdown,
@@ -14,20 +15,24 @@
 #' metrics(ret, 0.05)
 
 
-metrics <- function(ret, rf) {
-  result <-  list(
-    ann_return     = PerformanceAnalytics::Return.annualized(ret) * 100,
-    ann_volatility = stats::sd(ret) * sqrt(252) * 100,
-    sharpe_ratio    = PerformanceAnalytics::SharpeRatio.annualized(ret, Rf = rf),
-    sortino_ratio   = PerformanceAnalytics::SortinoRatio(ret) * 100,
-    calmar_ratio   = PerformanceAnalytics::CalmarRatio(ret),
-    max_drawdown  = PerformanceAnalytics::maxDrawdown(ret) * 100,
-    skewness      = PerformanceAnalytics::skewness(ret),
-    kurtosis      = PerformanceAnalytics::kurtosis(ret)
+metrics <- function(ret, rf, scale = 252) {
+  rf_per_period <- (1 + rf)^(1 / scale) - 1   # annual rf -> same frequency as ret
+  simple <- exp(ret) - 1                       # log returns -> simple returns
+
+  result <- list(
+    ann_return     = as.numeric(PerformanceAnalytics::Return.annualized(simple, scale = scale)) * 100,
+    ann_volatility = as.numeric(stats::sd(ret)) * sqrt(scale) * 100,
+    sharpe_ratio   = as.numeric(PerformanceAnalytics::SharpeRatio.annualized(
+      simple, Rf = rf_per_period, scale = scale)),
+    sortino_ratio  = as.numeric(PerformanceAnalytics::SortinoRatio(
+      simple, MAR = rf_per_period)) * sqrt(scale),
+    calmar_ratio   = as.numeric(PerformanceAnalytics::CalmarRatio(simple, scale = scale)),
+    max_drawdown   = as.numeric(PerformanceAnalytics::maxDrawdown(simple)) * 100,
+    skewness       = as.numeric(PerformanceAnalytics::skewness(ret)),
+    kurtosis       = as.numeric(PerformanceAnalytics::kurtosis(ret))
   )
   structure(result, class = "portfolio_metrics")
 }
-
 
 #' Compute metrics relative to a benchmark
 #'
@@ -35,6 +40,7 @@ metrics <- function(ret, rf) {
 #'   pre-aligned — this function aligns them internally via
 #'   `aligned_returns()`).
 #' @param rf Daily risk-free rate.
+#' @param scale Return periods per year (default 252 for daily data)
 #'
 #' @return An object of class `portfolio_metrics` with `beta` and
 #'   annualised `alpha` (%).
@@ -45,14 +51,17 @@ metrics <- function(ret, rf) {
 #' ret <- xts::xts(1.2 * as.numeric(bench) + rnorm(252, 0, 0.005), order.by = dates)
 #' relative_metrics(ret, bench, 0.05)
 
-relative_metrics <- function(ret, bench, rf) {
+relative_metrics <- function(ret, bench, rf, scale = 252) {
   aligned <- aligned_returns(ret, bench)
-
   x <- as.numeric(aligned$x)
   y <- as.numeric(aligned$y)
 
-  beta  <- stats::cov(x, y) / stats::var(y)
-  alpha <- (mean(x) - beta * mean(y)) * 252 * 100
+  rf_per_period <- (1 + rf)^(1 / scale) - 1
+  xe <- x - rf_per_period      # stock excess return
+  ye <- y - rf_per_period      # benchmark excess return
+
+  beta  <- stats::cov(xe, ye) / stats::var(ye)
+  alpha <- (mean(xe) - beta * mean(ye)) * scale * 100
 
   structure(list(beta = beta, alpha = alpha), class = "portfolio_metrics")
 }
