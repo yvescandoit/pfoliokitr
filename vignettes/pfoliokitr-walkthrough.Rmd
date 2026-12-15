@@ -116,7 +116,7 @@ output into a single object. which prints all of it together.
 full_summary <- combine_metrics(
   metrics(lly_ret, 0.05),
   risk_metrics(lly_ret, 0.95, "historical"),
-  relative_metrics(lly_ret,spy_ret)
+  relative_metrics(lly_ret,spy_ret,0.05)
 )
 
 print(combine_metrics,label = "LLY")
